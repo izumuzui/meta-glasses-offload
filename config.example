@@ -1,0 +1,17 @@
+# Copy to config.env (ignored by git) and edit. All values below are dummies.
+
+# NAS folder that holds media/ (mounted read-only on the Raspberry Pi)
+MGO_ROOT=/mnt/example-nas/MetaGlasses
+# Writable mounts: only these two folders are ever written
+MGO_STATUS_DIR=/mnt/example-nas-rw/MetaGlasses/_status
+MGO_CAPTIONS_DIR=/mnt/example-nas-rw/MetaGlasses/_captions
+# Local state (SQLite) and log on the Raspberry Pi
+MGO_LOG_DIR=$HOME/.local/share/meta-glasses-offload
+
+# Optional: describe videos with a local OpenAI-compatible VLM (e.g. llama.cpp server).
+# Leave MGO_CAPTION empty to skip. Frames are sent only to this endpoint.
+MGO_CAPTION=
+VLM_ENDPOINT=http://127.0.0.1:8080/v1/chat/completions
+
+# Optional: skip captions while this systemd unit is running (e.g. another heavy batch job)
+MGO_SKIP_CAPTIONS_WHILE_UNIT=
